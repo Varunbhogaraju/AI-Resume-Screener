@@ -2,6 +2,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.models.user import User
+from backend.app.core.roles import UserRole
+
 
 class UserRepository:
 
@@ -12,8 +14,8 @@ class UserRepository:
         name: str,
         email: str,
         password_hash: str,
-        role: str = "RECRUITER",
-    ) ->User:
+        role: str = UserRole.CANDIDATE.value,
+    ) -> User:
         user = User(
             name=name,
             email=email,
@@ -32,10 +34,10 @@ class UserRepository:
         db: Session,
         *,
         email: str,
-    ) ->User | None:
+    ) -> User | None:
         statement = select(User).where(User.email == email)
-
         return db.scalar(statement)
+
     def get_by_id(
         self,
         db: Session,
@@ -43,5 +45,4 @@ class UserRepository:
         user_id: int,
     ) -> User | None:
         statement = select(User).where(User.id == user_id)
-
         return db.scalar(statement)
