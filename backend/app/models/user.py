@@ -4,6 +4,8 @@ from sqlalchemy import String, DateTime
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.db import Base
+from backend.app.core.roles import UserRole
+
 
 class User(Base):
     __tablename__ = "users"
@@ -30,7 +32,7 @@ class User(Base):
     role: Mapped[str] = mapped_column(
         String(30),
         nullable=False,
-        default="RECRUITER",
+        default=UserRole.CANDIDATE.value,
     )
 
     created_at: Mapped[datetime] = mapped_column(
